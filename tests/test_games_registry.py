@@ -5,6 +5,7 @@ from __future__ import annotations
 from asciicade.core.game import GameMode
 from asciicade.games import build_default_registry
 from asciicade.games.blockfall import BlockfallGame
+from asciicade.games.mazemuncher import MazeMuncherGame
 from asciicade.games.pong import PongGame
 from asciicade.games.snake import SnakeGame
 
@@ -65,6 +66,25 @@ def test_registered_factory_creates_snake_game() -> None:
     assert not game.is_finished
 
 
+def test_default_registry_contains_mazemuncher_single_player_only() -> None:
+    registry = build_default_registry()
+
+    registration = registry.get("mazemuncher")
+
+    assert registration.metadata.name == "Maze Muncher"
+    assert registration.modes == (GameMode.SINGLE_PLAYER,)
+
+
+def test_registered_factory_creates_mazemuncher_game() -> None:
+    registry = build_default_registry()
+
+    game = registry.get("mazemuncher").factory()
+
+    assert isinstance(game, MazeMuncherGame)
+    assert game.metadata.identifier == "mazemuncher"
+    assert not game.is_finished
+
+
 def test_registered_factory_creates_pong_game() -> None:
     registry = build_default_registry()
 
@@ -78,8 +98,8 @@ def test_registered_factory_creates_pong_game() -> None:
 def test_default_registry_contains_all_builtin_games() -> None:
     registry = build_default_registry()
 
-    assert len(registry) == 3
-    assert registry.identifiers() == ("blockfall", "pong", "snake")
+    assert len(registry) == 4
+    assert registry.identifiers() == ("blockfall", "mazemuncher", "pong", "snake")
 
 
 def test_builtin_games_expose_the_tick_contract() -> None:

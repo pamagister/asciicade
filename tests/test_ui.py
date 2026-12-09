@@ -113,7 +113,8 @@ def test_play_navigates_to_snake_game(tmp_path: Path) -> None:
             await pilot.press("enter")
             assert isinstance(app.screen, GameSelectScreen)
 
-            # Blockfall and Pong sort before Snake; move down twice to select Snake.
+            # Blockfall, Maze Muncher and Pong sort before Snake; move down thrice.
+            await pilot.press("down")
             await pilot.press("down")
             await pilot.press("down")
             await pilot.press("enter")
@@ -279,6 +280,7 @@ def test_snake_uses_player_color(tmp_path: Path) -> None:
             await pilot.press("enter")
             assert isinstance(app.screen, GameSelectScreen)
 
+            await pilot.press("down")
             await pilot.press("down")
             await pilot.press("down")
             await pilot.press("enter")
@@ -455,6 +457,7 @@ def test_create_player_dialog_creates_profile_and_starts(tmp_path: Path) -> None
 
             await pilot.press("down")
             await pilot.press("down")
+            await pilot.press("down")
             await pilot.press("enter")
             assert isinstance(app.screen, GameMenuScreen)
 
@@ -530,6 +533,7 @@ def test_two_player_flow_selects_two_profiles(tmp_path: Path) -> None:
             await pilot.press("enter")
             assert isinstance(app.screen, GameSelectScreen)
 
+            # Multiplayer list has no Maze Muncher: Blockfall, Pong, Snake.
             await pilot.press("down")
             await pilot.press("down")
             await pilot.press("enter")

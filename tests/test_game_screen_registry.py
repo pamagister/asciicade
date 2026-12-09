@@ -19,6 +19,7 @@ from asciicade.ui.screens.game_screen_factory import (
     build_default_screen_registry,
     create_game_screen,
 )
+from asciicade.ui.screens.mazemuncher_game import MazeMuncherGameScreen
 from asciicade.ui.screens.pong_game import PongGameScreen
 from asciicade.ui.screens.snake_game import SnakeGameScreen
 
@@ -53,10 +54,12 @@ def test_default_registry_maps_builtin_screens() -> None:
     registry = build_default_screen_registry()
 
     assert registry.get("blockfall") is BlockfallGameScreen
+    assert registry.get("mazemuncher") is MazeMuncherGameScreen
     assert registry.get("snake") is SnakeGameScreen
     assert registry.get("pong") is PongGameScreen
-    assert len(registry) == 3
+    assert len(registry) == 4
     assert "blockfall" in registry
+    assert "mazemuncher" in registry
     assert "pong" in registry
 
 

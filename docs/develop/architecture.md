@@ -9,6 +9,7 @@ src/asciicade/
 ├── core/          Player, game, input, session and result contracts
 ├── games/
 │   ├── blockfall/  UI-independent Blockfall engine and registration
+│   ├── mazemuncher/ UI-independent Maze Muncher engine and registration
 │   ├── pong/      UI-independent Pong engine and registration
 │   └── snake/     UI-independent Snake engine and registration
 ├── persistence/   SQLite schema, migrations and repositories

@@ -163,18 +163,18 @@ green before Phase 2.
 
 **Phase gate:** Engine tests green; no regression in Phase 1 tests.
 
-## Phase 3: UI screen, wiring and generated docs
+## Phase 3: UI screen, wiring and generated docs [x]
 
 **Objective:** Playable in the TUI and listed everywhere other games are.
 
-- [ ] P3-W01: `MazeMuncherGameScreen` (2-char cells, animated glyphs,
+- [x] P3-W01: `MazeMuncherGameScreen` (2-char cells, animated glyphs,
   HUD for score/lives/level/effects, pause/leave/game-over lifecycle).
-- [ ] P3-W02: Registration in game registry + screen registry; options
+- [x] P3-W02: Registration in game registry + screen registry; options
   (difficulty) in metadata; `docs.py` content.
-- [ ] P3-W03: `make syncdocs` regenerates `docs/games/mazemuncher.md`,
+- [x] P3-W03: `make syncdocs` regenerates `docs/games/mazemuncher.md`,
   the index game list and `README.md`; update registry/screen tests and
   architecture listing if it enumerates games.
-- [ ] P3-W04: UI/registry/preview tests (screen creates, preview renders,
+- [x] P3-W04: UI/registry/preview tests (screen creates, preview renders,
   identifiers list updated).
 
 **Acceptance criteria**
@@ -208,13 +208,13 @@ green before Phase 2.
 
 - **Mode:** autopilot
 - **Plan:** `docs/plans/2026-12-09-maze-muncher.md`
-- **Completed:** research; P1 (engine, maze, classic ghosts) and P2 (roulette capsules/effects/animation state) implemented and tested locally
-- **Active:** Phase 3 (UI screen, wiring, docs)
-- **Next:** P3-W01 MazeMuncherGameScreen
+- **Completed:** research; P1+P2 engine (commit d2467c8); P3 UI screen, registration and generated docs
+- **Active:** none — all phases complete locally; push + CI pending at handoff time
+- **Next:** push and monitor CI for the Maze Muncher commits
 - **Relevant files:** `src/asciicade/games/snake/` (pattern template),
   `src/asciicade/core/game.py`, `src/asciicade/ui/screens/snake_game.py`
 - **Decisions:** single-player v1; grid-discrete 1 cell/tick movement;
   deterministic capsule effect cycle; animated glyphs from snapshot ticks
 - **Blockers:** none
-- **Last verified:** 2026-12-09, `uv run pytest -q tests/test_mazemuncher_engine.py` 28 passed; ruff clean on new package
+- **Last verified:** 2026-12-09, `make test` 345 passed (lint incl. mypy clean); `render_game_docs.py --check` clean
 - **Context status:** clean

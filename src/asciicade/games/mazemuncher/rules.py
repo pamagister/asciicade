@@ -167,7 +167,7 @@ def neighbors(
         candidate = wrap_position(maze, position.step(direction))
         if candidate is not None and is_passable(maze, candidate, for_ghost=for_ghost):
             result.append((direction, candidate))
-    return result
+    return tuple(result)
 
 
 def scatter_target(kind: GhostKind, maze: Maze) -> Position:
