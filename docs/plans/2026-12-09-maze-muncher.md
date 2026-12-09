@@ -209,12 +209,12 @@ green before Phase 2.
 - **Mode:** autopilot
 - **Plan:** `docs/plans/2026-12-09-maze-muncher.md`
 - **Completed:** research; P1+P2 engine (commit d2467c8); P3 UI screen, registration and generated docs
-- **Active:** none — all phases complete locally; push + CI pending at handoff time
-- **Next:** push and monitor CI for the Maze Muncher commits
+- **Active:** none — all phases complete
+- **Next:** none (optional follow-up: two-player shared-maze mode)
 - **Relevant files:** `src/asciicade/games/snake/` (pattern template),
   `src/asciicade/core/game.py`, `src/asciicade/ui/screens/snake_game.py`
 - **Decisions:** single-player v1; grid-discrete 1 cell/tick movement;
   deterministic capsule effect cycle; animated glyphs from snapshot ticks
 - **Blockers:** none
-- **Last verified:** 2026-12-09, `make test` 345 passed (lint incl. mypy clean); `render_game_docs.py --check` clean
+- **Last verified:** 2026-12-09, `make test` 345 passed; pushed commits d2467c8 + 01a7947 with CI/Docs/Sync-README runs green (01a7947)
 - **Context status:** clean
