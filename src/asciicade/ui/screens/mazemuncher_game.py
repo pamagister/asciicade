@@ -49,7 +49,7 @@ _GHOST_COLORS = {
     GhostKind.BLINKY: "red",
     GhostKind.PINKY: "magenta",
     GhostKind.INKY: "cyan",
-    GhostKind.CLYDE: "orange",
+    GhostKind.CLYDE: "dark_orange",
 }
 _WALL_GLYPH = "█" * _CELL_WIDTH
 _DOT_GLYPH = "·" * _CELL_WIDTH
